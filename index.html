@@ -1,103 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="reggae">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="HRCO_TITLE">HRCO's Digital Consciousness</title>
-    <meta name="description" content="Personal portfolio of HRCO. Web development, photography, and digital experiments.">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale Križan, HRCO</title>
+<meta name="claude:search" content="Personal portfolio website of Vale Križan (HRCO). Full-screen drone photos of rivers, volcanoes and coast, projects with screenshots, a work history timeline, an interactive particle swarm that follows the cursor, a QR code maker and a scannable contact card. Available in English and Slovenian, and it drifts between a red, gold and green reggae look and a purple and orange deep space look.">
+<meta name="description" content="Vale Križan builds QR codes and simple websites for small businesses, and flies a drone over rivers and volcanoes.">
+<meta property="og:title" content="Vale Križan, HRCO">
+<meta property="og:description" content="Small tools, big views. QR codes, simple websites and drone photos.">
+<meta property="og:image" content="https://hrco.github.io/img/og.jpg">
+<meta property="og:url" content="https://hrco.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238c1526'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%23ffc51f'/%3E%3Cpath d='M0 22q8-6 16 0t16 0v10H0z' fill='%230b4a29'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero-sun.webp">
+<link rel="stylesheet" href="css/site.css">
 </head>
+<!-- Every visible text has its Slovenian version in data-sl, right on the same element. -->
 <body>
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div class="container">
-        <header class="header">
-            <a href="index.html" class="logo">HRCO</a>
+<header class="g"><div class="in">
+ <a class="logo" href="#home">HRCO</a>
+ <nav aria-label="Pages"><a href="#photos" data-sl="Fotke">Photos</a><a href="#work" data-sl="Delo">Work</a><a href="#qr" data-sl="QR kode">QR lab</a><a href="#contact" data-sl="Kontakt">Contact</a></nav>
+ <div class="pick" role="group" aria-label="Language"><button id="l-sl" data-l="sl">SL</button><button id="l-en" data-l="en">EN</button></div>
+</div></header>
+<main>
 
-            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="main-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<section id="p-home">
+ <div class="hero g">
+  <img src="img/hero-sun.webp" alt="Burning red sunrise over the fog-filled Kolpa valley, seen from a drone">
+  <img class="sp" src="img/hero-space.webp" alt="">
+  <canvas id="flock" aria-hidden="true"></canvas>
+  <div class="in">
+   <div class="say"><h1 data-sl="Majhna orodja, veliki razgledi">Small tools, big views</h1>
+    <p data-sl="Sem Vale Križan iz Adlešičev. Malim podjetjem delam QR kode in preproste spletne strani, z dronom pa letam nad rekami in vulkani.">I'm Vale Križan from Adlešiči, Slovenia. I make QR codes and simple websites for small businesses, and I fly a drone over rivers and volcanoes.</p>
+    <a class="btn" href="#work" data-sl="Poglej moje delo">See my work</a><a class="btn o" href="#photos" data-sl="Poglej fotke">See the photos</a></div>
+   <div class="where"><p id="place"></p><div class="pick" role="group" aria-label="Mood"><button id="m-reggae" data-m="reggae">Reggae</button><button id="m-space" data-m="space" data-sl="Vesolje">Deep space</button><button id="m-drift" data-m="drift" data-sl="Oboje">Drift</button></div></div>
+  </div>
+ </div>
+ <div class="band one g"><div class="in"><h2 data-sl="Kaj sem naredil">Things I've built</h2><div class="shots" id="shots"></div></div></div>
+ <div class="strip"><a href="#photos"><img src="img/piran-s.webp" alt="Piran, Slovenia, from the air" loading="lazy"></a><a href="#photos"><img src="img/k04-s.webp" alt="Sun rising over a sea of fog" loading="lazy"></a><a href="#photos"><img src="img/dunes-s.webp" alt="Corralejo dunes meeting the Atlantic" loading="lazy"></a><a href="#photos"><img src="img/snowriver-s.webp" alt="The Kolpa river under snow at dawn" loading="lazy"></a></div>
+ <iframe class="swarm" id="swarm" src="swarm.html" title="Particle Swarm, an interactive piece" loading="lazy"></iframe>
+ <div class="band two g"><div class="in me">
+  <img src="img/vale.webp" width="768" height="1024" alt="Vale laughing, in a black cap" loading="lazy">
+  <div><h2 data-sl="Živjo, jaz sem Vale">Hi, I'm Vale</h2>
+   <p data-sl="Stregel sem goste, postavljal stene, vezal elektro omare, upravljal laser in popravljal računalnike. Zdaj delam spletna orodja, ki jih lahko uporablja tudi nekdo, ki ima polne roke dela.">I've waited tables, built walls, wired electrical cabinets, run a laser cutter and fixed computers. Now I make web tools that work even for someone with their hands full.</p>
+   <ul class="facts"><li><b>2005</b><span data-sl="začetek dela z ljudmi">when I started working with people</span></li><li><b>9</b><span data-sl="zelo različnih služb">very different jobs</span></li><li><b>EASA</b><span data-sl="licenca za drone">licensed drone pilot</span></li></ul>
+   <a class="btn" href="#contact" data-sl="Piši mi">Get in touch</a><a class="btn o" href="#work" data-sl="Moja pot">My work history</a></div>
+ </div></div>
+</section>
 
-            <nav id="main-nav">
-                <a href="index.html" class="nav-link active" data-i18n="HOME_LINK">Start</a>
-                <a href="foto.html" class="nav-link" data-i18n="NAV_VISUAL">Visual</a>
-                <a href="projects.html" class="nav-link" data-i18n="NAV_EXPERIENCE">Experience</a>
-                <a href="about_me.html" class="nav-link" data-i18n="NAV_ABOUT">About</a>
-            </nav>
+<section id="p-photos" hidden>
+ <div class="g"><div class="in top"><h1 data-sl="Od zgoraj">From above</h1><p data-sl="Kolpa, Piran in Fuerteventura, večinoma z dronom. Klikni fotko za velik pogled.">The Kolpa, Piran and Fuerteventura, mostly by drone. Tap a photo to see it full size.</p>
+ <div class="pick filters" role="group" aria-label="Filter" id="filters"></div></div></div>
+ <div class="gal" id="gal"></div>
+ <dialog id="big" aria-label="Photo"><img id="bimg" alt=""><div><p id="bcap" aria-live="polite"></p><div class="pick"><button id="prev" data-sl="Nazaj">Previous</button><button id="next" data-sl="Naprej">Next</button><button id="close" data-sl="Zapri">Close</button></div></div></dialog>
+</section>
 
-            <div class="settings-bar">
-                <div class="lang-toggles">
-                    <button id="lang-toggle-slo" class="toggle-button" aria-label="Switch to Slovenian">SLO</button>
-                    <button id="lang-toggle-eng" class="toggle-button" aria-label="Switch to English">ENG</button>
-                </div>
-            </div>
-        </header>
+<section id="p-work" hidden>
+ <div class="g"><div class="in top"><h1 data-sl="Delo">Work</h1><p data-sl="Najprej stvari, ki sem jih naredil. Potem službe, kjer sem se jih naučil.">First the things I've built. Then the jobs that taught me how.</p></div></div>
+ <div class="band one g"><div class="in"><h2 data-sl="Projekti">Projects</h2><div class="shots" id="shots2"></div></div></div>
+ <div class="band two g"><div class="in"><h2 data-sl="Dvajset let raznih šihtov">Twenty years of odd and even jobs</h2><div class="axis"><span></span><div class="years"><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div></div><div id="jobs"></div></div></div>
+</section>
 
-        <main>
-            <!-- Hero Section -->
-            <section class="hero-section">
-                <div class="hero-content">
-                    <h1 data-i18n="HERO_NAME">Valentin Križan</h1>
-                    <div class="hero-accent-line"></div>
-                    <p class="hero-title" data-i18n="HERO_TITLE">Customer Experience & IT Professional</p>
-                    <p class="hero-meta" data-i18n="HERO_META">Adlešiči, Slovenia · C1 English · EU Licence B</p>
-                    <div class="hero-actions">
-                        <a href="about_me.html" class="btn btn-primary" data-i18n="NAV_ABOUT">About</a>
-                        <a href="projects.html" class="btn btn-ghost" data-i18n="NAV_EXPERIENCE">Experience</a>
-                        <a href="https://www.linkedin.com/in/valentin-krizan-zerofriction/"
-                           class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-                        <a href="mailto:valentin.krizan@protonmail.com"
-                           class="btn btn-ghost" data-i18n="HERO_EMAIL">Email</a>
-                    </div>
-                </div>
-            </section>
+<section id="p-qr" hidden>
+ <div class="g"><div class="in top"><h1 data-sl="Naredi QR kodo">QR lab</h1><p data-sl="Nekaj vpiši in skeniraj s telefonom. Koda nastane v tvojem brskalniku, nič se ne pošilja.">Type something and scan it with your phone. The code is made in your browser and nothing is sent anywhere.</p></div></div>
+ <div class="band one g"><div class="in lab"><form id="f">
+  <label for="kind" data-sl="Kaj naj odpre?">What should it open?</label><select id="kind"><option value="link" data-sl="Povezavo ali besedilo">A link or text</option><option value="wifi" data-sl="Prijavo v wifi">Wifi login</option><option value="phone" data-sl="Telefonski klic">A phone call</option></select>
+  <label for="val" id="vl">Link or text</label><input id="val" maxlength="300" value="https://hrco.github.io" autocomplete="off">
+  <div id="pw" hidden><label for="pass" data-sl="Geslo za wifi">Wifi password</label><input id="pass" maxlength="63" autocomplete="off"></div>
+  <label id="sl" data-sl="Oblika">Shape</label><div class="pick shapes" role="group" aria-labelledby="sl" id="shapes"></div>
+  <label for="cap" data-sl="Besedilo pod kodo">Words under the code</label><input id="cap" maxlength="40" value="Don't panic, scan me">
+  <p style="margin-top:18px"><button class="btn" type="submit" data-sl="Kopiraj kot SVG">Copy as SVG</button> <span id="said" role="status"></span></p>
+  <p data-sl='Koda teče na istem pogonu kot moje brezplačno orodje. Tam so še barve, logotip in PNG: <a href="https://qr.donotpanic.space">qr.donotpanic.space</a>.'>This runs on the same engine as my free tool. For colours, a logo and PNG download, go to <a href="https://qr.donotpanic.space">qr.donotpanic.space</a>.</p></form>
+  <div class="code"><div id="live"></div><p id="lcap"></p></div></div></div>
+ <div class="band two g"><div class="in"><h2 data-sl="Za trgovine: naj se stranke vrnejo">For stores: give regulars a reason to come back</h2>
+  <div class="cards"><div class="tick"><div><strong data-sl="Danes 10 % ceneje">10% off today</strong><p data-sl="Pokaži to stran na blagajni. Do nedelje.">Show this page at the till. Ends Sunday.</p></div><div class="hot" id="q1"></div></div>
+  <div class="tick"><div><strong data-sl="Član 0042">Member 0042</strong><p data-sl="Vsaka deseta kava je na račun hiše.">Every tenth coffee is on the house.</p></div><div class="hot" id="q2"></div></div></div>
+  <p class="soft" data-sl="Vzorčni kartici. Ponudba in številka sta izmišljeni.">Sample cards. The offers and member number are made up.</p>
+  <ol class="steps"><li data-sl="Izbereva eno ponudbo, ki jo stranka razume v dveh sekundah.">We choose one offer your customers will understand in two seconds.</li><li data-sl="Naredim kodo, stran za njo in napis za pult.">I make the code, the page behind it and a sign for the counter.</li><li data-sl="Preizkusiš s pravimi strankami in mi poveš, kaj so rekle.">You try it with real customers and tell me what they said.</li><li data-sl="Obdržimo, spremenimo ali ustavimo.">We keep it, change it or stop it.</li></ol>
+  <p style="margin-top:22px"><a class="btn" href="#contact" data-sl="Piši mi">Get in touch</a></p></div></div>
+</section>
 
-            <!-- Skills Strip -->
-            <section class="skills-strip">
-                <div class="skills-pills">
-                    <span data-i18n="SKILL_CX">Customer Experience</span>
-                    <span data-i18n="SKILL_IT">Electronics & IT</span>
-                    <span data-i18n="SKILL_CNC">CNC / Laser</span>
-                    <span data-i18n="SKILL_DRONE">EASA Drone Pilot</span>
-                    <span data-i18n="SKILL_SL">Slovenian</span>
-                    <span data-i18n="SKILL_EN">English C1</span>
-                    <span data-i18n="SKILL_HR">Croatian</span>
-                </div>
-            </section>
-
-            <!-- Stats Row -->
-            <div class="stats-row">
-                <div class="stat">
-                    <span class="stat-number">20+</span>
-                    <span class="stat-label">Years in CX & IT</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">9</span>
-                    <span class="stat-label">Roles across industries</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">EASA</span>
-                    <span class="stat-label">Licensed Drone Pilot</span>
-                </div>
-            </div>
-
-        </main>
-    </div>
-
-    <footer class="footer">
-        <div class="container">
-            <p class="current-status" data-i18n="CURRENT_STATUS">Currently applying for CX roles in sustainable mobility.</p>
-            <p class="dont-panic">Don't Panic.</p>
-            <p>
-                &copy; <span id="current-year"></span> |
-                <span data-i18n="FOOTER_TEXT">Constructed by HRCO. Mostly harmless.</span>
-            </p>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-    <script src="js/bg-animation.js"></script>
+<section id="p-contact" hidden>
+ <div class="band one g"><div class="in lab"><div><h1 data-sl="Shrani moj kontakt">Save my contact</h1>
+  <p style="font-size:19px;margin-top:14px" data-sl="Usmeri kamero v kodo in telefon ti bo ponudil, da me shrani.">Point your camera at the code and your phone will offer to add me.</p>
+  <ul class="reach"><li><a href="tel:+34631540968">+34 631 540 968</a></li><li><a href="mailto:valentin.krizan@gmail.com">valentin.krizan@gmail.com</a></li><li><a href="https://www.linkedin.com/in/valentin-krizan-zerofriction/">LinkedIn</a></li><li><a href="https://instagram.com/valentin.krizan">Instagram @valentin.krizan</a></li><li><a href="https://www.facebook.com/valentin.krizan">Facebook</a></li></ul>
+  <button class="btn" id="cp" data-sl="Kopiraj številko">Copy number</button> <span id="cs" role="status"></span></div>
+  <div class="code"><div id="vc"></div><p>Vale Križan</p></div></div></div>
+ <div class="band two g"><div class="in me"><img src="img/vale-sea.webp" width="1100" height="1467" alt="Vale on the rocks by the Atlantic" loading="lazy">
+  <div><h2 data-sl="Papirji in jeziki">Papers and languages</h2><div class="pair" style="margin-top:20px">
+   <div><h3 data-sl="Certifikati">Certificates</h3><ul class="list"><li data-sl="EASA pilot drona A1/A3, velja do decembra 2029">EASA drone pilot A1/A3, valid to December 2029</li><li data-sl="Angleščina C1, september 2024">English C1, September 2024</li><li data-sl="NPK operater CNC, 2015">CNC operator (NPK), 2015</li><li data-sl="Vozniški izpit AM, B1, B, F, G">Driving licence AM, B1, B, F, G</li></ul></div>
+   <div><h3 data-sl="Jeziki">Languages</h3><ul class="list"><li data-sl="Slovenščina, materni jezik">Slovenian, native</li><li data-sl="Angleščina, C1">English, C1</li><li data-sl="Hrvaščina, tekoče">Croatian, fluent</li><li data-sl="Španščina, se učim">Spanish, learning</li></ul></div>
+  </div></div></div></div>
+</section>
+</main>
+<footer class="g"><div class="in"><p class="dp">Don't Panic.</p><p data-sl="Zgradil HRCO. Večinoma neškodljivo.">Constructed by HRCO. Mostly harmless.</p><p><a href="https://ko-fi.com/smokrates" data-sl="Časti me s kavo">Buy me a coffee</a></p></div></footer>
+<!-- Same engine as qr.donotpanic.space -->
+<script src="js/qr-code-styling.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

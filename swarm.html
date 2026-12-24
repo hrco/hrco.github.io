@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Swarm, HRCO</title>
+<!-- Shown inside index.html, and works on its own too. Engine: js/swarm.js -->
+<style>
+@font-face{font-family:Titan;src:url(fonts/titan-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--bg:#17070d;--ink:#fff6e6;--c:#ffc51f}
+:root[data-mode=space]{--bg:#0b0418;--c:#ff9440}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;cursor:none;transition:background-color 3s;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px 16px;text-align:center;touch-action:pan-y}
+h2{margin:0;font:400 clamp(76px,17vw,210px)/1 Titan,Impact,sans-serif;letter-spacing:.02em;color:var(--ink);text-shadow:0 0 calc(var(--swarm,0)*26px) color-mix(in oklab,var(--c) calc(var(--swarm,0)*65%),transparent)}
+p{margin:0;max-width:46ch;font-size:19px;color:#f0dfc8}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 26px}
+button{min-height:48px;padding:12px 24px;border:1.5px solid transparent;border-radius:99px;background:none;color:var(--ink);font:700 18px/22px Figtree,sans-serif;cursor:none;box-shadow:inset 0 0 0 1px rgba(255,246,230,.22),0 0 calc(var(--swarm,0)*22px) color-mix(in oklab,var(--c) calc(var(--swarm,0)*45%),transparent)}
+button:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+.lbl{display:inline-block;scale:calc(1 + var(--swarm,0)*.08)}
+.is-burst .lbl{animation:burst 1.3s ease-out}
+@keyframes burst{10%{opacity:0}65%{opacity:0}100%{opacity:1}}
+.egg{position:absolute;right:7vw;bottom:44px;width:60px;height:80px;min-height:0;padding:0;box-shadow:none;color:transparent}
+@media(max-width:700px){h2{font-size:25vw}.egg{display:none}p{font-size:17px}button{padding:12px 18px}.row{gap:14px}}
+</style>
+</head>
+<body>
+<h2 id="word" data-swarm="text" data-swarm-magnet="0.04">Swarm</h2>
+<p id="lede" data-swarm-prose></p>
+<div class="row">
+<button id="more" data-swarm="border" data-swarm-magnet="0.2"><span class="lbl"></span></button>
+<button id="color" data-swarm="border" data-swarm-magnet="0.2"><span class="lbl"></span></button>
+<button id="flip" data-swarm="border" data-swarm-magnet="0.2" aria-pressed="false"><span class="lbl"></span></button>
+</div>
+<button class="egg" data-swarm="shape" data-swarm-shape="egg" data-swarm-magnet="0" data-swarm-scout="off" aria-label="Easter egg"></button>
+<script src="js/swarm.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement;
+const words={en:{word:'Swarm',lede:'Move your cursor. The closer you get to something, the more of the swarm lands on it.',tap:'Tap anywhere and the swarm comes to you.',more:'Send more',color:'Change colour',flip:'Flip the light'},
+ sl:{word:'Roj',lede:'Premakni miško. Bolj ko se nečemu približaš, več roja pristane na tem.',tap:'Tapni kamorkoli in roj pride k tebi.',more:'Pošlji jih več',color:'Zamenjaj barvo',flip:'Obrni svetlobo'}};
+const moods={reggae:['#ffc51f','#2fd06f','#ff4a5c'],space:['#ff9440','#b98cff','#6ee7ff']},counts=[700,1200,300];
+let lang='en',mood='reggae',nc=0,nn=0,dark=false,swarm=null,seen=false;
+const paint=()=>{const c=moods[mood][nc];root.style.setProperty('--c',c);if(swarm)swarm.setColor(c)};
+const start=()=>{if(swarm)return;swarm=createSwarm({count:counts[nn],color:moods[mood][nc],mode:dark?'contrast':'glow'});paint()};
+const stop=()=>{if(swarm){swarm.destroy();swarm=null}};
+const speak=l=>{const w=words[l]||words.en;root.lang=lang=words[l]?l:'en';$('word').textContent=w.word;$('lede').textContent=matchMedia('(pointer:coarse)').matches?w.tap:w.lede;for(const i of['more','color','flip'])$(i).firstChild.textContent=w[i];if(swarm){stop();start()}};
+const mode=m=>{mood=moods[m]?m:'reggae';root.dataset.mode=mood;paint()};
+$('more').onclick=()=>{nn=(nn+1)%3;if(swarm)swarm.setCount(counts[nn])};
+$('color').onclick=()=>{nc=(nc+1)%3;paint()};
+$('flip').onclick=()=>{dark=!dark;$('flip').setAttribute('aria-pressed',dark);if(swarm)swarm.setMode(dark?'contrast':'glow')};
+
+/* With no cursor around (phones, or a mouse elsewhere) the swarm tours the word and the buttons by itself. */
+let quiet=0;const real=e=>{if(e.isTrusted)quiet=performance.now()+(e.pointerType==='mouse'?6000:3500)};
+addEventListener('pointermove',real,{passive:true});addEventListener('pointerdown',real,{passive:true});
+let px=innerWidth/2,py=innerHeight/2;
+setInterval(()=>{const T=performance.now();if(!swarm||T<quiet)return;
+ const s=T/1000%16,r=$('word').getBoundingClientRect();let x,y;
+ if(s<9){x=r.left+r.width*(.5-.55*Math.cos(s/9*6.283));y=r.top+r.height*(.5+.22*Math.sin(s/9*12.566))}
+ else{const b=$(['more','color','flip'][Math.min(2,Math.floor((s-9)/2.34))]).getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2}
+ px+=(x-px)*.07;py+=(y-py)*.07;dispatchEvent(new PointerEvent('pointermove',{clientX:px,clientY:py}))},33);
+
+/* The page around it says which language and mood to use. */
+addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.to!=='swarm')return;if(e.data.lang!==lang)speak(e.data.lang);if(e.data.mode!==mood)mode(e.data.mode)});
+let l0='en';try{l0=localStorage.getItem('language')||'en'}catch{}
+speak(l0);mode('reggae');
+const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;seen&&!document.hidden?start():stop()});io.observe(document.body);
+document.addEventListener('visibilitychange',()=>seen&&!document.hidden?start():stop());
+}
+</script>
+</body>
+</html>
